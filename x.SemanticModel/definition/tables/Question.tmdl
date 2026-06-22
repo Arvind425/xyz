@@ -1,0 +1,50 @@
+table Question
+	lineageTag: 5ed5416e-d6ff-40cb-ad48-ad5cd555cb9b
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 2817e9dd-3050-4256-a2fe-0d4efb712f11
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Sales'
+		dataType: int64
+		formatString: 0
+		lineageTag: ee19a081-6285-4601-9877-7742ef56a797
+		summarizeBy: sum
+		sourceColumn: Total Sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Profit'
+		dataType: int64
+		formatString: 0
+		lineageTag: 48cd5168-38a9-4794-928b-2777b51a8221
+		summarizeBy: sum
+		sourceColumn: Total Profit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Loss'
+		dataType: int64
+		formatString: 0
+		lineageTag: 04cb5da7-77ce-4abe-a67b-b844942033a1
+		summarizeBy: sum
+		sourceColumn: Total Loss
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Question = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("NcnBDcAgDEPRXXzmkARQ21lQ9l+jAZvLt6y3FsL8QYObGecU2Q699YIU6qWvXid1VRT7DdJQL3m9SZoqMn8=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Year = _t, #"Total Sales" = _t, #"Total Profit" = _t, #"Total Loss" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Year", Int64.Type}, {"Total Sales", Int64.Type}, {"Total Profit", Int64.Type}, {"Total Loss", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

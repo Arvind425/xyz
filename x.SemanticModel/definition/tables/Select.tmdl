@@ -1,0 +1,49 @@
+table Select
+	lineageTag: 73377414-a28f-4697-b30c-885892c7b9d2
+
+	column Select
+		lineageTag: 03a84f39-b015-453a-b83c-bec8b3d5f70e
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Select Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Select Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Select Fields'
+		isHidden
+		lineageTag: 30cd372d-10df-4c71-96aa-3d061fc01f5a
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Select Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Select Order'
+		isHidden
+		formatString: 0
+		lineageTag: 03ed5655-7d65-4905-91a4-e1d1537e14e2
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Select = calculated
+		mode: import
+		source =
+				{
+				    ("Total Loss", NAMEOF('_Measure'[Total Loss]), 0),
+				    ("Total Profit", NAMEOF('_Measure'[Total Profit]), 1),
+				    ("Total Sales", NAMEOF('_Measure'[Total Sales]), 2)
+				}
+
+	annotation PBI_Id = 772ad4df54d347fc813b80425dc2ef1a
+

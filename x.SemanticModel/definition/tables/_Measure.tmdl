@@ -1,0 +1,38 @@
+table _Measure
+	lineageTag: b618a8ab-2547-4195-b5e1-fdd471056f16
+
+	measure 'Total Sales' = SUM(Question[Total Sales])
+		formatString: 0
+		lineageTag: a2174fc4-6fb7-4c65-ae07-c7684f8cb8fc
+
+	measure 'Total Profit' = SUM(Question[Total Profit])
+		formatString: 0
+		lineageTag: b394f6ce-1d9e-41c4-a9ee-3407ccb20716
+
+	measure 'Total Loss' = SUM(Question[Total Loss])
+		formatString: 0
+		lineageTag: b42df6b0-4744-4178-84a5-9ba1d86cd701
+
+	measure Dummy = 1
+		formatString: 0
+		lineageTag: 878473d6-b1cd-4d79-991a-c4884a88a421
+
+	column Column1
+		dataType: string
+		lineageTag: 75153277-eaa9-44e0-8f0e-169094bc7524
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measure = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
